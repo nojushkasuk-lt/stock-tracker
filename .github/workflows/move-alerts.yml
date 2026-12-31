@@ -1,6 +1,6 @@
 name: move alerts
 
-# Manual fallback only. The 15-minute schedule runs on Google Cloud (deploy/cloudrun.sh: Cloud Scheduler ->
+# Manual fallback only. The 30-minute schedule runs on Google Cloud (deploy/cloudrun.sh: Cloud Scheduler ->
 # Cloud Run job "move-alerts"), because GitHub delays scheduled runs to about once an hour.
 # The Tiingo snapshot is an internal trigger only; alerts carry the direction, never Tiingo prices or percentages.
 on:

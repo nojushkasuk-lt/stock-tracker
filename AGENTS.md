@@ -27,7 +27,7 @@ The app does not republish articles. It shows headlines, outlets, links and its 
 - Anthropic API: `claude-haiku-5-5` for routine work, `claude-sonnet-5-5` for filing-based profile updates (Batch API where results can wait)
 - Data: SEC EDGAR (filings, XBRL numbers, SIC codes), a swappable price provider (see rule 13), Brave News Search API (live queries only), outlet RSS feeds as fallback
 - Hosting: Google Cloud Run (europe-west1, free tier) with Neon Postgres (Frankfurt); `deploy/cloudrun.sh` deploys it. Live at https://stock-tracker-468868157964.europe-west1.run.app
-- Scheduling: GitHub Actions for the nightly (filings, figures, profiles), weekly (listings, facts, first profiles), closing-news and weekly-brief jobs. Move alerts run every 15 minutes as the Cloud Run job `move-alerts`, triggered by Cloud Scheduler (GitHub delays its schedules to about hourly); the deploy script sets both up.
+- Scheduling: GitHub Actions for the nightly (filings, figures, profiles), weekly (listings, facts, first profiles), closing-news and weekly-brief jobs. Move alerts run every 30 minutes as the Cloud Run job `move-alerts`, triggered by Cloud Scheduler (GitHub delays its schedules to about hourly); the deploy script sets both up.
 
 ## Folder layout
 
@@ -75,7 +75,7 @@ tracker/
 jobs/
   daily.py              # needs a daily-returns provider, so it is not scheduled (rule 13): returns, moves, notes
   nightly.py            # weekdays, no prices: new filings -> figures -> profile updates (Sonnet), Sonnet upgrades, batch collection
-  intraday_alerts.py    # every 15 min in the session: follower alerts for sharp moves (Tiingo direction only)
+  intraday_alerts.py    # every 30 min in the session: follower alerts for sharp moves (Tiingo direction only)
   closing_news.py       # after each close: sourced market note and notes for the largest movers (Tiingo closes as an internal trigger)
   weekly_brief.py       # Mondays: shared market and tech brief
   universe.py           # weekly with --listings-only: CSV seed and new US listings; the market-cap re-rank (entries, exits, demo top 20) is run by hand

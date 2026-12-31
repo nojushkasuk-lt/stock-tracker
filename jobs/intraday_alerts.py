@@ -1,4 +1,4 @@
-"""Sudden-move alerts during the session (every 15 minutes: Cloud Scheduler runs this as a Cloud Run job).
+"""Sudden-move alerts during the session (every 30 minutes: Cloud Scheduler runs this as a Cloud Run job).
 
 Uses the transient Tiingo snapshot as an internal trigger only: the alert says which way a stock is moving
 ("moving sharply lower") and links to the stock page, where TradingView shows the live quote. No Tiingo price

@@ -9,7 +9,7 @@
       } catch {
         // Keep the last rendered value and its timestamp until the next refresh.
       }
-    }, 15 * 60 * 1000);
+    }, 30 * 60 * 1000);
   }
 
   // Performance chart: one chart, ranges 1D to MAX; the number and caption follow the selected range.

@@ -104,7 +104,7 @@ def portfolio(request: Request):
     pairs = [(s, n) for s in stocks if (n := services.get_move_note(s.ticker, me.email))]
     note_stock, note = views.latest_note(pairs)
     figures = services.get_card_figures(stocks)  # our own last-close figures, where the viewer may see them
-    moving = services.get_card_moves(stocks, me.email)  # direction only, from the 15-minute snapshot
+    moving = services.get_card_moves(stocks, me.email)  # direction only, from the 30-minute snapshot
     quotes = {stock.ticker: tv.quote_html(stock.tv_symbol) for stock in stocks
               if stock.quote_embeddable and stock.ticker not in figures}
     return page(request, "portfolio.html", stocks=stocks, market=services.get_market_status(me.email),

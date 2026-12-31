@@ -48,7 +48,7 @@ Requests are sized to one page each and only missing days are fetched (about 183
 
 Tiingo Sales confirmed that the free public demo may show a single equal-weight change across
 multiple stocks, with “Data sourced by Tiingo” linked to Tiingo. The 24x5 feed is refreshed at
-15-minute intervals on demand. Tiingo prices and single-stock returns are private to the backend
+30-minute intervals on demand. Tiingo prices and single-stock returns are private to the backend
 and never written to durable storage. Single-stock watchlists show a fallback. The existing
 daily-return job does not use this feed. Tiingo also allows internal closing-news triggers if
 resulting summaries omit raw Tiingo prices and exact moves. The closing-news job uses official

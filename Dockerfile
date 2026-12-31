@@ -1,5 +1,5 @@
 # Website container for Google Cloud Run. The same image runs the move-alerts Cloud Run job
-# (python -m jobs.intraday_alerts, every 15 minutes from Cloud Scheduler); the other jobs run in GitHub Actions.
+# (python -m jobs.intraday_alerts, every 30 minutes from Cloud Scheduler); the other jobs run in GitHub Actions.
 FROM python:3.12-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 APP_ENV=prod

@@ -320,7 +320,7 @@ def _thresholds(stocks: list[Stock], mine: set[str], my_pct: float | None) -> di
 
 
 def get_movers(email: str | None = None) -> Movers:
-    """Stocks in the universe moving sharply right now (15-minute Tiingo snapshot), largest companies first.
+    """Stocks in the universe moving sharply right now (30-minute Tiingo snapshot), largest companies first.
     Followed stocks use the viewer's alert threshold. Directions only; the numbers come from TradingView quotes."""
     stocks = get_followable_stocks(email)
     mine, my_pct = set(), None

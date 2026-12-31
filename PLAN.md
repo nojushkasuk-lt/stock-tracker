@@ -230,3 +230,6 @@
 
 - [x] Price-free jobs (owner decision 2026-11-27: option A + B2): `jobs/nightly.py` on weekdays checks EDGAR for every active stock, refetches figures when a report from the last 45 days isn't in them yet, writes Sonnet profile updates for covered stocks and sends one upgrade batch; batches already sent are never re-sent. The weekly job runs `jobs.universe --listings-only`, facts and first profiles. `daily.yml` and `earnings.yml` removed. The SEC's companyfacts has no figures yet for C's and NEE's latest 10-Qs (SEC-side gap; retried for 45 days).
 - Claude Code (2026-11-27): owner pushes; run the nightly workflow once by hand and check the log. Next: re-rank the top 100 by hand when it drifts (a few times a year).
+
+- [x] Closing news and move alerts failed from 2026-12-22: the 15-minute all-stocks snapshot used up Tiingo Starter's 1 GB monthly bandwidth (HTTP 429). Snapshots now run every 30 minutes, with a test that the schedule fits the allowance.
+- Claude Code (2026-12-31): owner pushes and runs `deploy/cloudrun.sh`. Tiingo's allowance resets on the 1st; then check the first runs and backfill missed closing news if wanted.

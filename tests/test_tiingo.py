@@ -1,9 +1,12 @@
 """Tiingo snapshot parsing and the watchlist aggregate (transient, in memory)."""
 
+import re
 from datetime import date, datetime
+from pathlib import Path
 
 import pytest
 
+from jobs import intraday_alerts
 from tracker import config
 from tracker.data.providers import tiingo
 
@@ -73,3 +76,13 @@ def test_quotes_from_a_stopped_session_are_not_moving_now(snapshot, monkeypatch)
     assert tiingo.notable_move("VRTX") is None
     monkeypatch.setattr(tiingo, "_now", lambda: datetime(2026, 11, 25, 20, 30, tzinfo=tiingo.NEW_YORK))
     assert tiingo.sharp_moves({"VRTX": 5.0}).moves["VRTX"].direction == "fell"  # still live half an hour later
+
+
+def test_snapshot_schedule_fits_the_monthly_bandwidth():
+    """Each snapshot holds every US stock (about 2.4 MB, December 2026); Tiingo Starter allows 1 GB a month."""
+    script = (Path(__file__).parent.parent / "deploy" / "cloudrun.sh").read_text()
+    step = int(re.search(r'--schedule "\*/(\d+) 9-16 \* \* 1-5"', script).group(1))
+    runs = sum(intraday_alerts.market_hours(datetime(2026, 12, 1, hour, minute))
+               for hour in range(9, 17) for minute in range(0, 60, step))
+    assert runs * 23 * 2.4 <= 800  # MB in the longest month, leaving room for the website and closing news
+    assert tiingo.REFRESH_SECONDS >= step * 60

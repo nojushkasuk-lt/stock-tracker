@@ -13,7 +13,8 @@ import httpx
 from tracker import config
 
 SNAPSHOT_URL = "https://api.tiingo.com/tiingo/equity/intraday"
-REFRESH_SECONDS = 15 * 60
+# Every snapshot downloads all US stocks (about 2.4 MB) and Starter allows 1 GB a month: 15 minutes ran out by the 22nd.
+REFRESH_SECONDS = 30 * 60
 NEW_YORK = ZoneInfo("America/New_York")
 # A quote older than this is not "moving now": weekends, market holidays, and the hours after 20:00 New York
 # time when trading stops. The snapshot then still holds the last session's moves.
